@@ -8,11 +8,12 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { CopilotClient } from './copilot-client.js';
 import { ServerConfig } from './types.js';
-import {  
+import {
   CopilotChatRequestSchema,
-  CopilotExplainRequestSchema, 
+  CopilotExplainRequestSchema,
   CopilotSuggestRequestSchema,
-  CopilotReviewRequestSchema
+  CopilotReviewRequestSchema,
+  CopilotEmbedRequestSchema,
 } from './types.js';
 
 export class CopilotMCPServer {
@@ -115,6 +116,11 @@ export class CopilotMCPServer {
                   type: 'string',
                   description: 'Additional context about the code',
                   optional: true
+                },
+                model: {
+                  type: 'string',
+                  description: 'AI model to use (default: gpt-4.1)',
+                  optional: true
                 }
               },
               required: ['code']
@@ -147,6 +153,11 @@ export class CopilotMCPServer {
                   maximum: 10,
                   description: 'Maximum number of suggestions to return',
                   optional: true
+                },
+                model: {
+                  type: 'string',
+                  description: 'AI model to use (default: gpt-4.1)',
+                  optional: true
                 }
               },
               required: ['prompt']
@@ -173,9 +184,36 @@ export class CopilotMCPServer {
                   enum: ['security', 'performance', 'style', 'general'],
                   description: 'Type of review to perform',
                   optional: true
+                },
+                model: {
+                  type: 'string',
+                  description: 'AI model to use (default: gpt-4.1)',
+                  optional: true
                 }
               },
               required: ['code']
+            }
+          },
+          {
+            name: 'copilot_embed',
+            description: 'Generate text/code embeddings using GitHub Copilot for semantic similarity, search, and clustering',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                input: {
+                  type: 'string',
+                  description: 'Text or code to generate embeddings for',
+                  minLength: 1,
+                  maxLength: 10000
+                },
+                model: {
+                  type: 'string',
+                  enum: ['text-embedding-3-small', 'text-embedding-ada-002'],
+                  description: 'Embedding model to use (default: text-embedding-3-small)',
+                  optional: true
+                }
+              },
+              required: ['input']
             }
           }
         ],
@@ -234,6 +272,19 @@ export class CopilotMCPServer {
                 {
                   type: 'text',
                   text: response.content,
+                },
+              ],
+            };
+          }
+
+          case 'copilot_embed': {
+            const parsed = CopilotEmbedRequestSchema.parse(args);
+            const response = await this.getCopilotClient().embed(parsed);
+            return {
+              content: [
+                {
+                  type: 'text',
+                  text: JSON.stringify(response, null, 2),
                 },
               ],
             };

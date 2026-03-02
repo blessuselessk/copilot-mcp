@@ -8,6 +8,7 @@ import {
   CopilotExplainRequest,
   CopilotSuggestRequest,
   CopilotReviewRequest,
+  CopilotEmbedRequest,
 } from './types.js';
 
 interface CopilotToken {
@@ -146,10 +147,11 @@ export class CopilotClient {
 
     try {
       const prompt = this.buildExplainPrompt(request);
-      const response = await this.makeCompletionRequest(prompt);
-      
+      const response = await this.makeCompletionRequest(prompt, request.model);
+
       return {
         content: response,
+        model: request.model,
       };
     } catch (error) {
       throw new Error(`Code explanation failed: ${error instanceof Error ? error.message : String(error)}`);
@@ -161,10 +163,11 @@ export class CopilotClient {
 
     try {
       const prompt = this.buildSuggestPrompt(request);
-      const response = await this.makeCompletionRequest(prompt);
-      
+      const response = await this.makeCompletionRequest(prompt, request.model);
+
       return {
         content: response,
+        model: request.model,
       };
     } catch (error) {
       throw new Error(`Code suggestion failed: ${error instanceof Error ? error.message : String(error)}`);
@@ -176,13 +179,54 @@ export class CopilotClient {
 
     try {
       const prompt = this.buildReviewPrompt(request);
-      const response = await this.makeCompletionRequest(prompt);
-      
+      const response = await this.makeCompletionRequest(prompt, request.model);
+
       return {
         content: response,
+        model: request.model,
       };
     } catch (error) {
       throw new Error(`Code review failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  async embed(request: CopilotEmbedRequest): Promise<{ embedding: number[] }> {
+    this.checkRateLimit();
+
+    try {
+      const copilotToken = await this.getCopilotToken();
+
+      const response = await fetch('https://api.githubcopilot.com/embeddings', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${copilotToken}`,
+          'Content-Type': 'application/json',
+          'Editor-Version': 'vscode/1.0.0',
+          'Editor-Plugin-Version': 'copilot-mcp-server/1.1.0',
+          'Copilot-Integration-Id': 'vscode-chat',
+        },
+        body: JSON.stringify({
+          input: request.input,
+          model: request.model || 'text-embedding-3-small',
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`GitHub Copilot Embeddings API error: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json();
+
+      if (!data.data || !data.data[0] || !data.data[0].embedding) {
+        throw new Error('Invalid response format from GitHub Copilot Embeddings API');
+      }
+
+      return { embedding: data.data[0].embedding };
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('404')) {
+        throw new Error('GitHub Copilot Embeddings API not available. Make sure you have access to GitHub Copilot.');
+      }
+      throw error;
     }
   }
 

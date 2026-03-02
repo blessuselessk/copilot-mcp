@@ -8,6 +8,7 @@ A Model Context Protocol (MCP) server that integrates with GitHub Copilot to pro
 - **Code Explanation**: Detailed explanations of code snippets
 - **Code Suggestions**: Generate code based on natural language descriptions
 - **Code Review**: Get feedback and improvement suggestions for your code
+- **Embeddings**: Generate text/code embeddings for semantic similarity, search, and clustering
 - **Multiple AI Models**: Support for GPT-4.1, GPT-4o, GPT-5, o3-mini, o4-mini, Claude 3.5/3.7/4 Sonnet, Gemini 2.0 Flash, and Gemini 2.5 Pro
 - **Rate Limiting**: Built-in rate limiting to respect API limits
 - **Automatic Authentication**: Works with your existing GitHub Copilot CLI setup
@@ -172,6 +173,16 @@ copilot_review({
   code: "your code here",
   language: "python",
   reviewType: "security"
+})
+```
+
+#### `copilot_embed`
+Generate text/code embeddings for semantic similarity, search, and clustering.
+
+```javascript
+copilot_embed({
+  input: "function fibonacci(n) { return n <= 1 ? n : fibonacci(n-1) + fibonacci(n-2); }",
+  model: "text-embedding-3-small"
 })
 ```
 

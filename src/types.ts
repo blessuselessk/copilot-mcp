@@ -22,26 +22,35 @@ export const CopilotChatRequestSchema = z.object({
 export const CopilotExplainRequestSchema = z.object({
   code: z.string().min(1),
   language: z.string().optional(),
-  context: z.string().optional()
+  context: z.string().optional(),
+  model: CopilotChatRequestSchema.shape.model,
 });
 
 export const CopilotSuggestRequestSchema = z.object({
   prompt: z.string().min(1),
   language: z.string().optional(),
   context: z.string().optional(),
-  maxSuggestions: z.number().min(1).max(10).optional()
+  maxSuggestions: z.number().min(1).max(10).optional(),
+  model: CopilotChatRequestSchema.shape.model,
 });
 
 export const CopilotReviewRequestSchema = z.object({
   code: z.string().min(1),
   language: z.string().optional(),
-  reviewType: z.enum(['security', 'performance', 'style', 'general']).optional()
+  reviewType: z.enum(['security', 'performance', 'style', 'general']).optional(),
+  model: CopilotChatRequestSchema.shape.model,
+});
+
+export const CopilotEmbedRequestSchema = z.object({
+  input: z.string().min(1).max(10000),
+  model: z.enum(['text-embedding-3-small', 'text-embedding-ada-002']).optional(),
 });
 
 export type CopilotChatRequest = z.infer<typeof CopilotChatRequestSchema>;
 export type CopilotExplainRequest = z.infer<typeof CopilotExplainRequestSchema>;
 export type CopilotSuggestRequest = z.infer<typeof CopilotSuggestRequestSchema>;
 export type CopilotReviewRequest = z.infer<typeof CopilotReviewRequestSchema>;
+export type CopilotEmbedRequest = z.infer<typeof CopilotEmbedRequestSchema>;
 
 export interface CopilotResponse {
   content: string;
