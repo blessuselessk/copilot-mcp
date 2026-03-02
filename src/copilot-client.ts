@@ -108,13 +108,12 @@ export class CopilotClient {
       method: 'GET',
       headers: {
         'Authorization': `Token ${githubToken}`,
-        'User-Agent': 'copilot-mcp-server/1.0.0',
+        'User-Agent': 'copilot-mcp-server/1.1.0',
       },
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`Failed to get Copilot token: ${response.status} ${response.statusText} - ${errorText}`);
+      throw new Error(`Failed to get Copilot token: ${response.status} ${response.statusText}`);
     }
 
     const data = await response.json();
@@ -281,7 +280,7 @@ export class CopilotClient {
           'Authorization': `Bearer ${copilotToken}`,
           'Content-Type': 'application/json',
           'Editor-Version': 'vscode/1.0.0',
-          'Editor-Plugin-Version': 'copilot-mcp-server/1.0.0',
+          'Editor-Plugin-Version': 'copilot-mcp-server/1.1.0',
           'Copilot-Integration-Id': 'vscode-chat',
         },
         body: JSON.stringify({
@@ -291,7 +290,7 @@ export class CopilotClient {
               content: prompt,
             },
           ],
-          model: model || 'gpt-4o',
+          model: model || 'gpt-4.1',
           stream: false,
           max_tokens: 4096,
           temperature: 0.1,
@@ -299,8 +298,7 @@ export class CopilotClient {
       });
 
       if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`GitHub Copilot API error: ${response.status} ${response.statusText} - ${errorText}`);
+        throw new Error(`GitHub Copilot API error: ${response.status} ${response.statusText}`);
       }
 
       const data = await response.json();

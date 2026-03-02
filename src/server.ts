@@ -25,7 +25,7 @@ export class CopilotMCPServer {
     this.server = new Server(
       {
         name: 'copilot-mcp-server',
-        version: '1.0.5',
+        version: '1.1.0',
       },
       {
         capabilities: {
@@ -68,8 +68,20 @@ export class CopilotMCPServer {
                 },
                 model: {
                   type: 'string',
-                  enum: ['gpt-4o', 'claude-3-5-sonnet', 'gemini-2.0-flash'],
-                  description: 'AI model to use (optional)',
+                  enum: [
+                    'gpt-4.1',
+                    'gpt-4o',
+                    'gpt-5',
+                    'gpt-5-mini',
+                    'o3-mini',
+                    'o4-mini',
+                    'claude-3.5-sonnet',
+                    'claude-3.7-sonnet',
+                    'claude-sonnet-4',
+                    'gemini-2.0-flash-001',
+                    'gemini-2.5-pro',
+                  ],
+                  description: 'AI model to use (default: gpt-4.1)',
                   optional: true
                 },
                 temperature: {
@@ -276,18 +288,58 @@ export class CopilotMCPServer {
                 text: JSON.stringify({
                   models: [
                     {
-                      name: 'gpt-4o',
-                      description: 'OpenAI GPT-4 Omni - Advanced multimodal model',
+                      name: 'gpt-4.1',
+                      description: 'OpenAI GPT-4.1 - Latest default model, strong all-around',
                       provider: 'OpenAI'
                     },
                     {
-                      name: 'claude-3-5-sonnet',
+                      name: 'gpt-4o',
+                      description: 'OpenAI GPT-4o - Advanced multimodal model',
+                      provider: 'OpenAI'
+                    },
+                    {
+                      name: 'gpt-5',
+                      description: 'OpenAI GPT-5 - Frontier model (preview)',
+                      provider: 'OpenAI'
+                    },
+                    {
+                      name: 'gpt-5-mini',
+                      description: 'OpenAI GPT-5 Mini - Fast and cost-effective',
+                      provider: 'OpenAI'
+                    },
+                    {
+                      name: 'o3-mini',
+                      description: 'OpenAI o3-mini - Reasoning model, fast',
+                      provider: 'OpenAI'
+                    },
+                    {
+                      name: 'o4-mini',
+                      description: 'OpenAI o4-mini - Latest reasoning model',
+                      provider: 'OpenAI'
+                    },
+                    {
+                      name: 'claude-3.5-sonnet',
                       description: 'Anthropic Claude 3.5 Sonnet - Fast and capable',
                       provider: 'Anthropic'
                     },
                     {
-                      name: 'gemini-2.0-flash',
+                      name: 'claude-3.7-sonnet',
+                      description: 'Anthropic Claude 3.7 Sonnet - Hybrid reasoning',
+                      provider: 'Anthropic'
+                    },
+                    {
+                      name: 'claude-sonnet-4',
+                      description: 'Anthropic Claude Sonnet 4 - Latest Sonnet',
+                      provider: 'Anthropic'
+                    },
+                    {
+                      name: 'gemini-2.0-flash-001',
                       description: 'Google Gemini 2.0 Flash - Fast and efficient',
+                      provider: 'Google'
+                    },
+                    {
+                      name: 'gemini-2.5-pro',
+                      description: 'Google Gemini 2.5 Pro - Advanced reasoning and coding',
                       provider: 'Google'
                     }
                   ]

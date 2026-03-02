@@ -8,7 +8,7 @@ A Model Context Protocol (MCP) server that integrates with GitHub Copilot to pro
 - **Code Explanation**: Detailed explanations of code snippets
 - **Code Suggestions**: Generate code based on natural language descriptions
 - **Code Review**: Get feedback and improvement suggestions for your code
-- **Multiple AI Models**: Support for GPT-4o, Claude 3.5 Sonnet, and Gemini 2.0 Flash
+- **Multiple AI Models**: Support for GPT-4.1, GPT-4o, GPT-5, o3-mini, o4-mini, Claude 3.5/3.7/4 Sonnet, Gemini 2.0 Flash, and Gemini 2.5 Pro
 - **Rate Limiting**: Built-in rate limiting to respect API limits
 - **Automatic Authentication**: Works with your existing GitHub Copilot CLI setup
 
@@ -138,7 +138,7 @@ General programming assistance and questions.
 // Example usage in Claude Code
 copilot_chat({
   message: "How do I implement a binary search algorithm?",
-  model: "gpt-4o",
+  model: "gpt-4.1",
   context: "I'm working on a JavaScript project"
 })
 ```

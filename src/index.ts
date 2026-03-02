@@ -6,8 +6,6 @@ import { ServerConfig } from './types.js';
 
 config();
 
-
-console.log('CLI runing aplication: copilot-mcp-server is running');
 function loadConfig(): ServerConfig {
   const githubConfig = {
     token: process.env.GITHUB_TOKEN,
@@ -29,7 +27,6 @@ function loadConfig(): ServerConfig {
 }
 
 async function main() {
-  console.log('CLI inside main: copilot-mcp-server is running');
   try {
     console.error('Starting Copilot MCP Server...');
     const serverConfig = loadConfig();

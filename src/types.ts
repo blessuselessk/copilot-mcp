@@ -3,7 +3,19 @@ import { z } from 'zod';
 export const CopilotChatRequestSchema = z.object({
   message: z.string().min(1).max(10000),
   context: z.string().optional(),
-  model: z.enum(['gpt-4o', 'claude-3-5-sonnet', 'gemini-2.0-flash']).optional(),
+  model: z.enum([
+    'gpt-4.1',
+    'gpt-4o',
+    'gpt-5',
+    'gpt-5-mini',
+    'o3-mini',
+    'o4-mini',
+    'claude-3.5-sonnet',
+    'claude-3.7-sonnet',
+    'claude-sonnet-4',
+    'gemini-2.0-flash-001',
+    'gemini-2.5-pro',
+  ]).optional(),
   temperature: z.number().min(0).max(2).optional()
 });
 
